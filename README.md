@@ -1,4 +1,4 @@
-# Triply 🌍
+# Triply 
 
 Triply is a travel discovery and trip planning web application that helps users explore destinations, discover places to stay and things to do, save favorite destinations, and organize a personal travel itinerary.
 
