@@ -43,6 +43,14 @@ function createApp({ database } = {}) {
   app.use(express.json({ limit: "1mb" }));
   app.set("json spaces", 2);
 
+  // Lightweight diagnostic endpoint that does not touch the database.
+  app.get("/api/ping", (req, res) => {
+    return res.status(200).json({
+      success: true,
+      message: "Triply API is responding",
+    });
+  });
+
   app.get("/api/health", async (req, res) => {
     try {
       await checkDatabaseConnection(db);
