@@ -7,11 +7,11 @@ function MainLayout() {
   const location = useLocation();
 
   useLayoutEffect(() => {
-    // Every route (and query-driven navigation) starts at the top.
+    // Start new pages at the top without interrupting in-page filter/search updates.
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-  }, [location.pathname, location.search]);
+  }, [location.pathname];
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
