@@ -7,7 +7,15 @@ const hotelRoutes = require("./routes/hotels");
 const activityRoutes = require("./routes/activities");
 const checkDatabaseConnection = require("./utils/checkDatabaseConnection");
 
-function createApp({ database } = {}) {
+function createApp(options = {}, response) {
+  // Vercel's Express runtime currently selects app.js as the function entrypoint.
+  // Support both the existing factory usage (createApp({ database })) and
+  // direct HTTP invocation (createApp(req, res)) so requests are handled.
+  if (options && typeof options.method === "string" && response) {
+    return createApp()(options, response);
+  }
+
+  const { database } = options;
   const app = express();
   const db = database || require("./db");
   const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
