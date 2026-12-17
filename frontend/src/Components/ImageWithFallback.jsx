@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 function ImageWithFallback({
   src,
@@ -36,7 +36,7 @@ function ImageWithFallback({
       loading={loading}
       decoding={decoding}
       fetchPriority={fetchPriority}
-      onError={() => setHasFailed(true)}
+      onError={() => setFailedSource(src)}
     />
   );
 }
