@@ -255,7 +255,7 @@ function Destination() {
   return (
     <div className="w-full bg-white">
       {toast && (
-        <div role="status" aria-live="polite" className="fixed left-4 right-4 top-4 z-9999 rounded-xl bg-black px-5 py-3 text-sm font-medium text-white shadow-xl sm:left-auto sm:right-6 sm:top-6 sm:w-auto sm:max-w-md">
+        <div role="status" aria-live="polite" className="fixed left-4 right-4 top-4 z-[9999] rounded-xl bg-slate-900 px-5 py-3 text-sm font-medium text-white shadow-xl sm:left-auto sm:right-6 sm:top-6 sm:w-auto sm:max-w-md">
           {toast}
         </div>
       )}
