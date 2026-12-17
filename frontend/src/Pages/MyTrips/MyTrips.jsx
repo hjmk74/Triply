@@ -100,6 +100,7 @@ function MyTrips() {
 
   const [notes, setNotes] = useState(() => trip?.notes || "");
   const [showToast, setShowToast] = useState(false);
+  const [confirmDialog, setConfirmDialog] = useState(null);
   const [toastTitle, setToastTitle] = useState("Notes saved");
   const [toastMessage, setToastMessage] = useState(
     "Your notes were saved successfully.",
@@ -430,32 +431,31 @@ function MyTrips() {
       return;
     }
 
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this day?",
-    );
+    setConfirmDialog({
+      title: "Delete this day?",
+      message: "This day and its activities will be permanently removed from your itinerary.",
+      confirmLabel: "Delete day",
+      onConfirm: () => {
+        const result = removeTripDay(safeDays, dayId);
+        if (result.error) {
+          showToastMessage("Cannot delete day", "Your trip must have at least one day.");
+          return;
+        }
 
-    if (!confirmed) return;
+        const remainingDays = result.days;
+        saveTrip({
+          ...trip,
+          startDate: remainingDays[0]?.date || trip.startDate,
+          endDate: remainingDays[remainingDays.length - 1]?.date || trip.endDate,
+          days: remainingDays,
+        });
 
-    const result = removeTripDay(safeDays, dayId);
-    if (result.error) {
-      showToastMessage("Cannot delete day", "Your trip must have at least one day.");
-      return;
-    }
-
-    const remainingDays = result.days;
-    saveTrip({
-      ...trip,
-      startDate: remainingDays[0]?.date || trip.startDate,
-      endDate: remainingDays[remainingDays.length - 1]?.date || trip.endDate,
-      days: remainingDays,
-    });
-
-    setExpandedDays((current) => {
-      const updated = { ...current };
-
-      delete updated[dayId];
-
-      return updated;
+        setExpandedDays((current) => {
+          const updated = { ...current };
+          delete updated[dayId];
+          return updated;
+        });
+      },
     });
   };
 
@@ -647,23 +647,24 @@ function MyTrips() {
   };
 
   const deleteTrip = () => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this trip?",
-    );
-
-    if (!confirmed) return;
-
-    try {
-      removeStoredValue("triplyTrip");
-      notifyStorageUpdate();
-      setTrip(null);
-      setNotes("");
-      setExpandedDays({});
-      setActiveSection("itinerary");
-    } catch (error) {
-      console.error("Unable to delete trip:", error);
-      showToastMessage("Unable to delete trip", "Please check your browser storage and try again.");
-    }
+    setConfirmDialog({
+      title: "Delete this trip?",
+      message: "Your trip, itinerary days, and saved activities will be permanently removed.",
+      confirmLabel: "Delete trip",
+      onConfirm: () => {
+        try {
+          removeStoredValue("triplyTrip");
+          notifyStorageUpdate();
+          setTrip(null);
+          setNotes("");
+          setExpandedDays({});
+          setActiveSection("itinerary");
+        } catch (error) {
+          console.error("Unable to delete trip:", error);
+          showToastMessage("Unable to delete trip", "Please check your browser storage and try again.");
+        }
+      },
+    });
   };
 
   const formatDate = (dateString) => {
@@ -1242,6 +1243,54 @@ function MyTrips() {
       )}
 
       {}
+
+      {confirmDialog && (
+        <div
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/50 px-4 py-6 backdrop-blur-sm"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setConfirmDialog(null);
+          }}
+        >
+          <section
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="trip-confirm-title"
+            aria-describedby="trip-confirm-description"
+            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
+              <Trash2 size={22} />
+            </div>
+            <h2 id="trip-confirm-title" className="mt-4 text-xl font-bold text-slate-900">
+              {confirmDialog.title}
+            </h2>
+            <p id="trip-confirm-description" className="mt-2 text-sm leading-6 text-slate-500">
+              {confirmDialog.message}
+            </p>
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setConfirmDialog(null)}
+                className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const action = confirmDialog.onConfirm;
+                  setConfirmDialog(null);
+                  action?.();
+                }}
+                className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
+              >
+                {confirmDialog.confirmLabel || "Delete"}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {showActivityModal && (
         <ActivityModal
