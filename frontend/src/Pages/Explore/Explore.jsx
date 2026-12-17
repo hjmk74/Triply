@@ -23,7 +23,7 @@ function Explore() {
 
   const searchTerm = searchParams.get("search") || "";
   const selectedCountry = searchParams.get("country") || "All";
-  const selectedTypes = searchParams.getAll("type");
+  const selectedTypes = useMemo(() => searchParams.getAll("type"), [searchParams]);
 
   const [selectedRatings, setSelectedRatings] = useState([]);
 
@@ -218,7 +218,7 @@ function Explore() {
       }
 
       return 0;
-    }), [destinations, searchParamsKey, selectedRatings, sortBy]);
+    }), [destinations, searchTerm, selectedCountry, selectedTypes, selectedRatings, sortBy]);
 
   const clearFilters = () => {
     setSelectedRatings([]);
