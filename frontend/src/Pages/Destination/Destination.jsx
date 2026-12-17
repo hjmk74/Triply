@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate, useParams } from "react-router-dom";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -38,7 +39,7 @@ function Destination() {
     toastTimerRef.current = window.setTimeout(() => {
       setToast("");
       toastTimerRef.current = null;
-    }, 2500);
+    }, 3500);
   };
 
   useEffect(() => {
@@ -254,10 +255,20 @@ function Destination() {
 
   return (
     <div className="w-full bg-white">
-      {toast && (
-        <div role="status" aria-live="polite" className="fixed left-4 right-4 top-4 z-[9999] rounded-xl bg-slate-900 px-5 py-3 text-sm font-medium text-white shadow-xl sm:left-auto sm:right-6 sm:top-6 sm:w-auto sm:max-w-md">
-          {toast}
-        </div>
+      {toast && createPortal(
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed inset-x-0 bottom-6 z-[2147483647] flex justify-center px-4"
+        >
+          <div className="flex max-w-lg items-center gap-3 rounded-2xl border border-emerald-200 bg-white px-5 py-4 text-sm font-semibold text-slate-800 shadow-2xl ring-1 ring-black/5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+              ✓
+            </span>
+            <span>{toast}</span>
+          </div>
+        </div>,
+        document.body
       )}
 
       <section className="relative w-full overflow-hidden">
