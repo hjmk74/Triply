@@ -213,7 +213,7 @@ function Navbar() {
             >
               P
             </span>
-            <span>Profile</span>
+         
           </NavLink>
         </div>
 
@@ -270,7 +270,7 @@ function Navbar() {
               text-base font-semibold"
             aria-label="Profile"
           >
-            H
+            P
           </NavLink>
 
           <button
