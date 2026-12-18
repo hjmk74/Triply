@@ -197,24 +197,6 @@ function Navbar() {
               </svg>
             )}
           </button>
-
-          <NavLink
-            to="/profile"
-            className="triply-profile-link flex items-center
-              gap-3 rounded-full border border-slate-100
-              bg-white py-1.5 pl-1.5 pr-4 text-sm
-              font-semibold text-slate-700 transition
-              hover:border-blue-200 hover:bg-blue-50"
-          >
-            <span
-              className="triply-profile-avatar flex h-10 w-10
-              items-center justify-center rounded-full
-              text-base font-semibold"
-            >
-              P
-            </span>
-         
-          </NavLink>
         </div>
 
         {/* Mobile Actions */}
@@ -262,16 +244,6 @@ function Navbar() {
             )}
           </button>
 
-          <NavLink
-            to="/profile"
-            onClick={closeMenu}
-            className="triply-profile-avatar flex h-10 w-10
-              items-center justify-center rounded-full
-              text-base font-semibold"
-            aria-label="Profile"
-          >
-            P
-          </NavLink>
 
           <button
             type="button"
@@ -321,7 +293,7 @@ function Navbar() {
         <div
           id="mobile-navigation"
           className="border-t border-slate-200
-            bg-white px-5 py-4 shadow-lg lg:hidden"
+            bg-white px-5 pb-4 pt-6 shadow-lg lg:hidden"
         >
           <div className="flex flex-col gap-1">
             <NavLink to="/" end onClick={closeMenu} className={mobileLinkClass}>
