@@ -211,7 +211,7 @@ function Navbar() {
               items-center justify-center rounded-full
               text-base font-semibold"
             >
-              H
+              P
             </span>
             <span>Profile</span>
           </NavLink>
