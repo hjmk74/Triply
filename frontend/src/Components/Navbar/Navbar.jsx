@@ -355,7 +355,7 @@ function Navbar() {
                 items-center justify-center rounded-full
                 bg-current/10 text-xs"
               >
-                H
+                P
               </span>
               Profile
             </NavLink>
